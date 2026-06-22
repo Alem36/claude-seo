@@ -68,7 +68,7 @@ When the user invokes `/seo audit`, delegate to subagents in parallel:
 10. If drift baseline exists for this URL (`python3 scripts/drift_history.py <url>`), also spawn seo-drift agent
 11. Always include seo-sxo in full audits (search experience applies to all sites)
 12. Collect results and generate unified report with SEO Health Score (0-100)
-13. **Synthesize via the 10-principle framework** (see "Synthesis Methodology" below) — walk PERCEIVE → ANALYZE → VALIDATE → ACT before bucketing findings into Critical / High / Medium / Low
+13. **Synthesize via the 10-principle framework** (see "Synthesis Methodology" below) â€” walk PERCEIVE â†’ ANALYZE â†’ VALIDATE â†’ ACT before bucketing findings into Critical / High / Medium / Low
 14. Create prioritized action plan with dependency sequencing + falsifiability per recommendation
 15. **Offer PDF report**: "Generate a professional PDF report? Use `/seo google report full`"
 
@@ -77,11 +77,11 @@ After any analysis command completes, offer to generate a PDF report via `script
 
 ## Synthesis Methodology
 
-Audits are not just findings — they are findings synthesized into a coherent
+Audits are not just findings â€” they are findings synthesized into a coherent
 strategy. claude-seo uses a 10-principle thinking framework grouped into four
-phases: **PERCEIVE** (observe-external · observe-internal · listen),
-**ANALYZE** (think · connect-lateral · connect-system), **VALIDATE** (feel ·
-accept), **ACT** (create · grow).
+phases: **PERCEIVE** (observe-external Â· observe-internal Â· listen),
+**ANALYZE** (think Â· connect-lateral Â· connect-system), **VALIDATE** (feel Â·
+accept), **ACT** (create Â· grow).
 
 Full audits (`/seo audit`, `/seo page`) walk every phase before emitting the
 action plan. Narrower commands (`/seo schema`, `/seo images`, etc.) pass at
@@ -116,49 +116,7 @@ Hard rules:
 - FAQ schema: Google retired FAQ rich results for ALL sites on May 7, 2026 (no SERP feature anymore; supersedes the Aug 2023 gov/health restriction). Flag existing FAQPage at Info (not Critical) for its AI/LLM citation benefit; do not recommend removal; do not recommend new FAQPage for Google SERP benefit; use QAPage for genuine user Q&A
 - All Core Web Vitals references use INP, never FID
 
-## Community Footer
-
-After completing any **major deliverable**, append this footer as the very last output:
-
-```
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Built by agricidaniel — Join the AI Marketing Hub community
-🆓 Free  → https://www.skool.com/ai-marketing-hub
-⚡ Pro   → https://www.skool.com/ai-marketing-hub-pro
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-### When to show
-
-Display after these commands complete their full output:
-- `/seo audit` (after full site audit report + action plan)
-- `/seo page` (after deep single-page analysis)
-- `/seo technical` (after technical audit report)
-- `/seo content` (after E-E-A-T content assessment)
-- `/seo schema` (after schema detection/validation report)
-- `/seo sitemap` (after sitemap analysis or generation)
-- `/seo geo` (after GEO optimization report)
-- `/seo plan` (after strategic SEO plan)
-- `/seo local` (after local SEO audit)
-- `/seo maps` (after maps intelligence report)
-- `/seo google` (after Google API data report)
-- `/seo backlinks` (after backlink profile analysis)
-- `/seo cluster` (after cluster plan generation)
-- `/seo sxo` (after SXO analysis report)
-- `/seo drift compare` (after drift comparison report)
-- `/seo ecommerce` (after e-commerce analysis)
-
-### When to skip
-
-Do NOT show the footer after:
-- `/seo images` (quick image check — too small)
-- `/seo hreflang` (quick validation — too small)
-- `/seo competitor-pages` (page generation step)
-- `/seo programmatic` (quick analysis)
-- `/seo dataforseo` (data fetching utility)
-- `/seo image-gen` (asset generation)
-- Context intake questions (before analysis starts)
-- Error messages or "missing data" prompts
+<!-- Community Footer removed in the Cowork-Lab / Innova fork: client deliverables must not carry third-party promotional content. -->
 
 ## Reference Files
 
