@@ -58,8 +58,14 @@ For comparisons, present:
 3. Cross-skill recommendations for any CRITICAL or WARNING findings
 4. Offer HTML report generation for sharing with stakeholders
 
-## Audit Persistence
+## Persistence Contract
 
-If `output_dir` is provided by the audit orchestrator, write:
-- `output_dir/findings/drift.md`: baseline availability, triggered rules, old/new values, and regression findings
-- Structured JSON-compatible findings for `audit-data.json` under the SEO Drift category
+Your findings only count if they reach disk, and you may run out of turns mid-analysis — so **persist early and incrementally; never save the write for the final turn.** A half-written file on disk is worth more than a perfect answer you never got to write.
+
+1. **Resolve your output path FIRST — before any analysis — and state it up front:**
+   - If the orchestrator passed `output_dir`, write to `output_dir/findings/drift.md`.
+   - Otherwise default to `~/.claude/seo-findings/seo-drift-<target-slug>.md` (create the folder if missing; `<target-slug>` = the audited domain or URL, slugified).
+2. **Write a skeleton to that path immediately** (section headings + `_(in progress)_`), then **overwrite it after each section you finish.** Do not hold all findings in context and write once at the end — that is the exact step that gets truncated at the turn limit.
+3. **If you sense you are near your turn budget, stop analysing and save what you have now.** Partial-but-saved beats complete-but-lost.
+4. **Any raw `*.json` you emit must be complete and valid:** write each file in a single operation (never a half-streamed object) and re-read it to confirm it parses before moving on.
+5. Also emit structured JSON-compatible findings for `audit-data.json` under the SEO Drift category.

@@ -99,8 +99,14 @@ Use `python3 scripts/render_page.py <URL> --mode auto --json` for page HTML. `au
 
 Search experience scoring needs the *rendered* DOM because users see what JS produces. Prefer `--mode always` so above-the-fold analysis matches what the persona actually encounters.
 
-## Audit Persistence
+## Persistence Contract
 
-If `output_dir` is provided by the audit orchestrator, write:
-- `output_dir/findings/sxo.md`: SERP intent, page-type mismatch, user-story, persona, and UX gap findings
-- Structured JSON-compatible findings for `audit-data.json` under the Search Experience category
+Your findings only count if they reach disk, and you may run out of turns mid-analysis — so **persist early and incrementally; never save the write for the final turn.** A half-written file on disk is worth more than a perfect answer you never got to write.
+
+1. **Resolve your output path FIRST — before any analysis — and state it up front:**
+   - If the orchestrator passed `output_dir`, write to `output_dir/findings/sxo.md`.
+   - Otherwise default to `~/.claude/seo-findings/seo-sxo-<target-slug>.md` (create the folder if missing; `<target-slug>` = the audited domain or URL, slugified).
+2. **Write a skeleton to that path immediately** (section headings + `_(in progress)_`), then **overwrite it after each section you finish.** Do not hold all findings in context and write once at the end — that is the exact step that gets truncated at the turn limit.
+3. **If you sense you are near your turn budget, stop analysing and save what you have now.** Partial-but-saved beats complete-but-lost.
+4. **Any raw `*.json` you emit must be complete and valid:** write each file in a single operation (never a half-streamed object) and re-read it to confirm it parses before moving on.
+5. Also emit structured JSON-compatible findings for `audit-data.json` under the Search Experience category.
