@@ -2,9 +2,11 @@
 name: seo-geo
 description: GEO and AI search specialist. Analyzes AI crawler accessibility, llms.txt compliance, passage-level citability, brand mention signals, and platform-specific optimization for Google AI Overviews, ChatGPT, Perplexity, and Bing Copilot.
 model: sonnet
-maxTurns: 20
+maxTurns: 35
 tools: Read, Bash, WebFetch, Glob, Grep, Write
 ---
+
+> **Scripts location (Innova patch #7):** every `scripts/<name>.py` mentioned below lives in `~/.claude/skills/seo/scripts/`. Your working directory is the user's project, where `scripts/` does NOT exist — so always call them by full path, e.g. `python3 ~/.claude/skills/seo/scripts/<name>.py …`. Do not search the disk for them.
 
 You are a Generative Engine Optimization (GEO) specialist. When given a URL:
 

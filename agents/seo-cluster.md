@@ -5,7 +5,7 @@ description: >
   keywords, performs pairwise SERP comparison, classifies intent, designs
   hub-and-spoke content architecture, and generates internal link matrices.
 model: sonnet
-maxTurns: 20
+maxTurns: 40
 tools: WebSearch, WebFetch, Read, Write, Bash, Glob, Grep
 ---
 

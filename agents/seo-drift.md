@@ -5,9 +5,11 @@ description: >
   compares against stored snapshots to detect regressions. Reports changes with
   severity classification. Only spawned when a drift baseline exists for the URL.
 model: sonnet
-maxTurns: 15
+maxTurns: 30
 tools: Read, Bash, Write, Glob, Grep
 ---
+
+> **Scripts location (Innova patch #7):** every `scripts/<name>.py` mentioned below lives in `~/.claude/skills/seo/scripts/`. Your working directory is the user's project, where `scripts/` does NOT exist — so always call them by full path, e.g. `python3 ~/.claude/skills/seo/scripts/<name>.py …`. Do not search the disk for them.
 
 <!-- Original concept: Dan Colta — SEO Drift Monitor (Pro Hub Challenge) -->
 

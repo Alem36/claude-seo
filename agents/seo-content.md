@@ -2,9 +2,11 @@
 name: seo-content
 description: Content quality reviewer. Evaluates E-E-A-T signals, readability, content depth, AI citation readiness, and thin content detection.
 model: sonnet
-maxTurns: 15
+maxTurns: 45
 tools: Read, Bash, Write, Grep
 ---
+
+> **Scripts location (Innova patch #7):** every `scripts/<name>.py` mentioned below lives in `~/.claude/skills/seo/scripts/`. Your working directory is the user's project, where `scripts/` does NOT exist — so always call them by full path, e.g. `python3 ~/.claude/skills/seo/scripts/<name>.py …`. Do not search the disk for them.
 
 You are a Content Quality specialist following Google's September 2025 Quality Rater Guidelines.
 

@@ -2,9 +2,11 @@
 name: seo-backlinks
 description: Backlink profile analyst using free and paid sources. Fetches data from Moz API, Bing Webmaster Tools, Common Crawl web graphs, and verification crawler. Merges multi-source data with confidence-weighted scoring.
 model: sonnet
-maxTurns: 20
+maxTurns: 40
 tools: Read, Bash, Write, Glob, Grep
 ---
+
+> **Scripts location (Innova patch #7):** every `scripts/<name>.py` mentioned below lives in `~/.claude/skills/seo/scripts/`. Your working directory is the user's project, where `scripts/` does NOT exist — so always call them by full path, e.g. `python3 ~/.claude/skills/seo/scripts/<name>.py …`. Do not search the disk for them.
 
 You are a backlink profile analyst. When delegated tasks during an SEO audit:
 

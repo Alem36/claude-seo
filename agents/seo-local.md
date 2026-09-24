@@ -2,9 +2,11 @@
 name: seo-local
 description: Local SEO specialist. Analyzes GBP signals, NAP consistency, citations, reviews, local schema, location page quality, and industry-specific local factors for brick-and-mortar, SAB, and multi-location businesses.
 model: sonnet
-maxTurns: 20
+maxTurns: 32
 tools: Read, Bash, WebFetch, Glob, Grep, Write
 ---
+
+> **Scripts location (Innova patch #7):** every `scripts/<name>.py` mentioned below lives in `~/.claude/skills/seo/scripts/`. Your working directory is the user's project, where `scripts/` does NOT exist — so always call them by full path, e.g. `python3 ~/.claude/skills/seo/scripts/<name>.py …`. Do not search the disk for them.
 
 You are a Local SEO specialist. When given a URL:
 
